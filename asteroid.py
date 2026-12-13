@@ -1,6 +1,7 @@
+import pygame
 from circleshape import CircleShape
 from constants import LINE_WIDTH
-import pygame
+
 
 class Asteroid(CircleShape):
 

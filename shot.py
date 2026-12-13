@@ -1,6 +1,7 @@
+import pygame
 from circleshape import CircleShape
 from constants import *
-import pygame
+
 
 class Shot(CircleShape):
     def __init__(self, x: float, y: float) -> None:
