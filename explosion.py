@@ -8,9 +8,9 @@ class Explosion(CircleShape):
     def __init_(self, x: float, y: float, radius: float) -> None:
         super().__init__(x, y, radius)
 
-    def kiki(self) -> list[pygame.Vector2]:
-        long = pygame.Vector2(0, 1) * self.radius * 1.5
-        short =pygame.Vector2(0, 1).rotate(45) * self.radius / 2
+    def kiki(self, scaler: int) -> list[pygame.Vector2]:
+        long = pygame.Vector2(0, 1) * self.radius * scaler
+        short =pygame.Vector2(0, 1).rotate(45) * self.radius * scaler / 2
         a = self.position + long
         b = self.position + short
         c = self.position + long.rotate(90)
@@ -22,7 +22,9 @@ class Explosion(CircleShape):
         return[a, b, c, d, e, f, g, h]
 
     def draw(self, screen: pygame.Surface) -> None:
-        pygame.draw.polygon(screen, "yellow", self.kiki(), LINE_WIDTH)
+        pygame.draw.polygon(screen, "yellow", self.kiki(1.5), LINE_WIDTH)
+        pygame.draw.polygon(screen, "orange", self.kiki(1), LINE_WIDTH)
+        pygame.draw.polygon(screen, "red", self.kiki(0.5), LINE_WIDTH)
 
     def set_timer(self) -> None:
         self.timer = 0
