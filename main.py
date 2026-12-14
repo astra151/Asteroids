@@ -36,12 +36,17 @@ def main():
                 return
         screen.fill("black")
         updatable.update(dt)
+        for explosion in explosions:
+            if hasattr(explosion, "timer"):
+                explosion.update(dt)
+            else:
+                explosion.set_timer()
         for asteroid in asteroids:
             for shot in shots:
                 if asteroid.collides_with(shot):
                     log_event("asteroid_shot")
                     shot.kill()
-                    explosion1 = Explosion(
+                    Explosion(
                         asteroid.position[0],
                         asteroid.position[1],
                         asteroid.radius
