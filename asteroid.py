@@ -25,20 +25,26 @@ class Asteroid(CircleShape):
         asteroid2.velocity = velocity2 * 1.2
 
     def shape(self) -> list[pygame.Vector2]:
-        angle = random.uniform(0, 20)
-        edge = pygame.Vector2(0, 1) * ((self.radius * 0.8) + random.uniform(0, 1))
-        a = self.position + edge.rotate(angle)
-        b = self.position + edge.rotate(angle + 45)
-        c = self.position + edge.rotate(angle + 90)
-        d = self.position + edge.rotate(angle + 135)
-        e = self.position + edge.rotate(angle + 180)
-        f = self.position + edge.rotate(angle + 225)
-        g = self.position + edge.rotate(angle + 270)
-        h = self.position + edge.rotate(angle + 315)
+        if not hasattr(self, "angle") and not hasattr(self,"edge"):
+            self.angle = []
+            self.edge = []
+            for i in range(8):
+                self.angle.append(random.uniform(0, 20))
+                for i in range(8):
+                    self.edge.append(pygame.Vector2(0, 1) * ((self.radius * 0.8) + random.uniform(0, 1)))
+        a = self.position + self.edge[0].rotate(self.angle[0])
+        b = self.position + self.edge[1].rotate(self.angle[1] + 45)
+        c = self.position + self.edge[2].rotate(self.angle[2] + 90)
+        d = self.position + self.edge[3].rotate(self.angle[3] + 135)
+        e = self.position + self.edge[4].rotate(self.angle[4] + 180)
+        f = self.position + self.edge[5].rotate(self.angle[5] + 225)
+        g = self.position + self.edge[6].rotate(self.angle[6] + 270)
+        h = self.position + self.edge[7].rotate(self.angle[7] + 315)
         return [a, b, c, d, e, f, g, h]
 
     def draw(self, screen: pygame.Surface) -> None:
-        pygame.draw.circle(screen, "brown", self.position, self.radius, LINE_WIDTH)
+        pygame.draw.polygon(screen, "brown", self.shape(), LINE_WIDTH)
+        #pygame.draw.circle(screen, "brown", self.position, self.radius, LINE_WIDTH)
 
     def update(self, dt: float) -> None:
         self.position += self.velocity * dt
