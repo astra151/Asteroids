@@ -60,6 +60,8 @@ def main():
                print(f"Score: {points}")
                points = 0
                player1.kill()
+               for shot in shots:
+                   shot.kill()
                for asteroid in asteroids:
                    asteroid.kill()
                player1 = Player(SCREEN_WIDTH/2, SCREEN_HEIGHT/2)

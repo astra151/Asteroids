@@ -9,16 +9,15 @@ class Explosion(CircleShape):
         super().__init__(x, y, radius)
 
     def kiki(self, scaler: int) -> list[pygame.Vector2]:
-        long = pygame.Vector2(0, 1) * self.radius * scaler * random.uniform(0.8, 1)
-        short =pygame.Vector2(0, 1).rotate(45) * self.radius * scaler * random.uniform(0.8, 1) / 2
-        a = self.position + long
-        b = self.position + short
-        c = self.position + long.rotate(90)
-        d = self.position + short.rotate(90)
-        e = self.position + -long
-        f = self.position - short
-        g = self.position - long.rotate(90)
-        h = self.position + -short.rotate(90)
+        length = pygame.Vector2(0, 1) * self.radius * scaler * random.uniform(0.8, 1)
+        a = self.position + length
+        b = self.position + length.rotate(45)/2
+        c = self.position + length.rotate(90)
+        d = self.position - length.rotate(-45)/2
+        e = self.position - length
+        f = self.position - length.rotate(45)/2
+        g = self.position - length.rotate(90)
+        h = self.position + length.rotate(-45)/2
         return[a, b, c, d, e, f, g, h]
 
     def draw(self, screen: pygame.Surface) -> None:

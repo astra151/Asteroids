@@ -29,9 +29,9 @@ class Asteroid(CircleShape):
             self.angle = []
             self.edge = []
             for i in range(8):
-                self.angle.append(random.uniform(0, 20))
-                for i in range(8):
-                    self.edge.append(pygame.Vector2(0, 1) * ((self.radius * 0.8) + random.uniform(0, 1)))
+                self.angle.append(random.uniform(0, 25))
+            for i in range(8):
+                self.edge.append(pygame.Vector2(0, 1) * self.radius * random.uniform(0.8, 1))
         a = self.position + self.edge[0].rotate(self.angle[0])
         b = self.position + self.edge[1].rotate(self.angle[1] + 45)
         c = self.position + self.edge[2].rotate(self.angle[2] + 90)
